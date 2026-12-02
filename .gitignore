@@ -5,3 +5,8 @@
 **/.ipynb_checkpoints/
 **/.cache/
 .vscode
+# youtube_team: secrets and generated data
+youtube_team/config.json
+youtube_team/client_secret.json
+youtube_team/token.json
+youtube_team/data/

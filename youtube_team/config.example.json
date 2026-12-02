@@ -1,0 +1,11 @@
+{
+  "channel_id": "UCxxxxxxxxxxxxxxxxxxxxxx",
+  "niche_keywords": ["python tutorial", "python for beginners", "machine learning basics"],
+  "region": "US",
+  "language": "en",
+  "lookback_days": 30,
+  "max_results_per_keyword": 25,
+  "short_length": {"min": 30, "max": 45},
+  "shorts_per_source": 5,
+  "upload": {"default_privacy": "private", "category_id": "27"}
+}
