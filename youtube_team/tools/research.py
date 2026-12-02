@@ -160,7 +160,7 @@ def analyze(path=None):
            "", "## Top hashtags", " ".join(insights["top_hashtags"][:10]), "", "## Top outlier titles"]
     md += [f"- {t['title']} ({t['views']:,} views, {t['subs']:,} subs)" for t in insights["top_titles"][:10]]
     out = REPORTS / f"research-{today()}.md"
-    out.write_text("\n".join(md))
+    out.write_text("\n".join(md), encoding="utf-8")
     print("\n".join(md))
     print(f"\nWrote {out}\nWrote {HANDOFF / 'analyst_to_optimizer.json'}")
 

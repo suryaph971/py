@@ -137,14 +137,14 @@ ul{{padding-left:18px}}.g li::marker{{color:var(--ok)}}.x li::marker{{color:var(
 <h2>Median views by publish day</h2>{bars([(k, v[0]) for k, v in day])}
 <h2>Top videos</h2><table><tr><th>Title<th>Views<th>Engagement<th>Type</tr>
 {''.join(f"<tr><td>{html.escape(v['title'])}<td>{v['views']:,}<td>{v['engagement']:.1%}<td>{'Short' if v['is_short'] else 'Long'}" for v in top[:10])}</table>"""
-    (REPORTS / "dashboard.html").write_text(page)
+    (REPORTS / "dashboard.html").write_text(page, encoding="utf-8")
     rep = [f"# Manager report - {cur['date']}", f"{len(vids)} videos, {tot:,} total views.\n", "## What went well"]
     rep += [f"- {t}" for t in good] or ["- Not enough data yet."]
     rep += ["", "## What to do better"] + ([f"- {t}" for t in bad] or ["- Nothing flagged yet."])
     rep += ["", "## Suggested next cycle", "- Re-run research with the winning patterns above.",
             "- Editor: cut next batch of Shorts from the best long-form performers.",
             "- Optimizer: A/B the second-best pattern against the best one."]
-    (REPORTS / f"report-{cur['date']}.md").write_text("\n".join(rep))
+    (REPORTS / f"report-{cur['date']}.md").write_text("\n".join(rep), encoding="utf-8")
     print("\n".join(rep))
     print(f"\nDashboard: {REPORTS / 'dashboard.html'}")
 

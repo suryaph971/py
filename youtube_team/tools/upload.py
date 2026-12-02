@@ -31,7 +31,7 @@ def service():
             if not secret.exists():
                 sys.exit("Missing client_secret.json - see README 'YouTube credentials'.")
             creds = InstalledAppFlow.from_client_secrets_file(str(secret), SCOPES).run_local_server(port=0)
-        tok.write_text(creds.to_json())
+        tok.write_text(creds.to_json(), encoding="utf-8")
     return build("youtube", "v3", credentials=creds)
 
 

@@ -51,7 +51,7 @@ def scene_cuts(path):
 
 def parse_subs(path):
     """Return [(start, end, text)] from .srt or .vtt."""
-    txt = pathlib.Path(path).read_text(errors="ignore")
+    txt = pathlib.Path(path).read_text(encoding="utf-8", errors="ignore")
     cues = []
     for m in re.finditer(r"(\d+):(\d\d):(\d\d)[.,](\d+)\s*-->\s*(\d+):(\d\d):(\d\d)[.,](\d+)[^\n]*\n(.*?)(?:\n\n|\Z)", txt, re.S):
         g = m.groups()
