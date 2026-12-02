@@ -74,7 +74,7 @@ def outlier(v):
 
 def terms(text):
     words = [w for w in re.findall(r"[a-z][a-z0-9']+", text.lower()) if w not in STOP and len(w) > 2]
-    return words, [f"{a} {b}" for a, b in zip(words, words[1:])]
+    return words, [f"{a} {b}" for a, b in zip(words, words[1:]) if a != b]
 
 
 def analyze(path=None):

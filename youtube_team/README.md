@@ -30,6 +30,14 @@ In Claude Code from the repo root: `/yt-cycle path/to/your_long_video.mp4`, or c
 You then review: `python tools/publish_queue.py list` -> `approve ID` (or `--all`) -> tell the optimizer to upload.
 Dashboard: open `data/reports/dashboard.html`; written report: `data/reports/report-DATE.md`.
 
+## Automation + standup
+- `python tools/automate.py` does the no-judgement work: scrape, analyze, channel snapshot + dashboard, cut Shorts from
+  any NEW video in `source_dir` (put a same-named .srt/.vtt next to it for transcript-aware picks), then the standup page.
+- Windows: `.\schedule_windows.ps1 -Time 09:00` schedules it daily (remove: `schtasks /Delete /TN YouTubeTeam /F`).
+- Titles/descriptions and upload need the `youtube-optimizer` agent (an LLM) and your approval, so they are not in the script.
+- `python tools/standup.py` writes `data/reports/standup.html`: each agent's status and what they need from you.
+  Open it and share your screen in Google Meet. The agents cannot join a call themselves.
+
 ## Limits worth knowing
 - Only cut videos you own / have rights to. Reusing other creators' footage risks copyright strikes.
 - Default API quota is 10,000 units/day; an upload costs 1,600 (~6/day), a search 100.
