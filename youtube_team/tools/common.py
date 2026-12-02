@@ -3,6 +3,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import urllib.error
 import urllib.parse
 import urllib.request
 
@@ -63,8 +64,15 @@ def yt_api(endpoint, **params):
         raise SystemExit("Set YT_API_KEY (YouTube Data API v3 key) first - see README.")
     params = {k: v for k, v in params.items() if v not in (None, "")}
     url = f"https://www.googleapis.com/youtube/v3/{endpoint}?" + urllib.parse.urlencode({**params, "key": key})
-    with urllib.request.urlopen(url, timeout=30) as r:
-        return json.load(r)
+    try:
+        with urllib.request.urlopen(url, timeout=30) as r:
+            return json.load(r)
+    except urllib.error.HTTPError as e:
+        try:
+            msg = json.load(e)["error"]["message"]
+        except Exception:
+            msg = e.reason
+        raise SystemExit(f"YouTube API error {e.code}: {msg}")
 
 
 def iso_duration_seconds(s):

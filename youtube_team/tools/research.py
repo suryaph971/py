@@ -50,7 +50,8 @@ def scrape(cfg):
             resp = yt_api("search", part="id", q=kw, type="video", order=order, publishedAfter=after,
                           maxResults=min(50, cfg["max_results_per_keyword"]),
                           regionCode=cfg["region"], relevanceLanguage=cfg["language"])
-            ids += [i["id"]["videoId"] for i in resp.get("items", [])]
+            ids += [i["id"]["videoId"] for i in resp.get("items", [])
+                    if isinstance(i.get("id"), dict) and i["id"].get("videoId")]
     records = fetch_video_records(ids)
     # subscriber counts -> outlier score (views relative to channel size)
     chans = {r["channel_id"] for r in records}
