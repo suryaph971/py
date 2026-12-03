@@ -1,0 +1,15 @@
+{
+  "_note": "IPL franchises with primary/secondary colors. Squads are NOT included: rosters change every season, add your own in squads/<code>.json.",
+  "teams": [
+    {"code": "CSK",  "name": "Chennai Super Kings",         "primary": "#F9CD05", "secondary": "#0081E9"},
+    {"code": "MI",   "name": "Mumbai Indians",              "primary": "#004BA0", "secondary": "#D1AB3E"},
+    {"code": "RCB",  "name": "Royal Challengers Bengaluru", "primary": "#D1121B", "secondary": "#000000"},
+    {"code": "KKR",  "name": "Kolkata Knight Riders",       "primary": "#3A225D", "secondary": "#B3A123"},
+    {"code": "DC",   "name": "Delhi Capitals",              "primary": "#17449B", "secondary": "#EF1B23"},
+    {"code": "PBKS", "name": "Punjab Kings",                "primary": "#DD1F2D", "secondary": "#A7A9AC"},
+    {"code": "RR",   "name": "Rajasthan Royals",            "primary": "#EA1A85", "secondary": "#254AA5"},
+    {"code": "SRH",  "name": "Sunrisers Hyderabad",         "primary": "#FF822A", "secondary": "#000000"},
+    {"code": "GT",   "name": "Gujarat Titans",              "primary": "#1B2133", "secondary": "#A0864B"},
+    {"code": "LSG",  "name": "Lucknow Super Giants",        "primary": "#A72056", "secondary": "#00A0DC"}
+  ]
+}
